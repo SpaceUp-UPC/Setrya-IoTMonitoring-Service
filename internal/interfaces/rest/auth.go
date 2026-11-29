@@ -89,7 +89,7 @@ func decodeSegment(segment string, dst any) error {
 }
 
 // RequireJWT exige un token Bearer de IAM en las rutas /api/. El resto
-// (/health, /openapi.yaml) queda público.
+// (/health, /docs, /openapi.yaml) queda público.
 func RequireJWT(secret []byte, now func() time.Time, next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if !strings.HasPrefix(r.URL.Path, "/api/") {
