@@ -41,7 +41,7 @@ docker compose -f deployments/docker-compose.yml up --build
 
 Levanta MySQL, Mosquitto y el servicio en `http://localhost:8080`, con la autenticación desactivada (`AUTH_DISABLED=true`). Si un puerto está ocupado, cámbialo con `MYSQL_PORT`, `MQTT_PORT` o `HTTP_PORT`.
 
-Pruebas: `go test ./...`. La especificación se sirve en `GET /openapi.yaml` y la interfaz Swagger UI en `GET /docs`.
+Pruebas: `go test ./...`. La especificación se sirve en `GET /openapi.yaml` y la interfaz Swagger UI en `GET /` y `GET /docs`.
 
 ## Variables de entorno
 
@@ -134,7 +134,7 @@ Si el broker no está disponible, estas rutas responden `503` y no cambian nada.
 
 ## API (`/api/v1`)
 
-Todas requieren `Authorization: Bearer <JWT de IAM>`. `/health`, `/docs` y `/openapi.yaml` son públicas.
+Todas requieren `Authorization: Bearer <JWT de IAM>`. `/`, `/health`, `/docs` y `/openapi.yaml` son públicas.
 
 | Método | Ruta | Descripción |
 |---|---|---|
