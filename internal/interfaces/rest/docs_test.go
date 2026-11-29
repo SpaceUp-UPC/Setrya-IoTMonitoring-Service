@@ -20,3 +20,19 @@ func TestDocsServesSwaggerUI(t *testing.T) {
 		t.Error("la página no apunta a /openapi.yaml")
 	}
 }
+
+func TestRootServesSwaggerUI(t *testing.T) {
+	h := NewRouter(nil, nil, nil, nil)
+	for _, path := range []string{"/", "/docs"} {
+		rec := httptest.NewRecorder()
+		h.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, path, nil))
+		if rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), "swagger-ui") {
+			t.Errorf("%s: got %d", path, rec.Code)
+		}
+	}
+	rec := httptest.NewRecorder()
+	h.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/no-existe", nil))
+	if rec.Code != http.StatusNotFound {
+		t.Errorf("/no-existe: got %d want 404", rec.Code)
+	}
+}
