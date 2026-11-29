@@ -77,6 +77,7 @@ func TestRequireJWT(t *testing.T) {
 		want               int
 	}{
 		{"health is public", "/health", "", http.StatusOK},
+		{"docs is public", "/docs", "", http.StatusOK},
 		{"openapi is public", "/openapi.yaml", "", http.StatusOK},
 		{"api without token", "/api/v1/spaces/s/alerts", "", http.StatusUnauthorized},
 		{"api with basic auth", "/api/v1/spaces/s/alerts", "Basic abc", http.StatusUnauthorized},
